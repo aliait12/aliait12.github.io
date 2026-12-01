@@ -1,0 +1,17 @@
+Mets ici tes images, avec EXACTEMENT ces noms (format .jpg) :
+
+Distinctions (photos) :
+  emsi-summer-1.jpg      <- la plus belle : la remise du 1er prix (affichée en grand)
+  emsi-summer-2.jpg
+  emsi-summer-3.jpg
+  hackathon-1337-1.jpg   <- la plus belle du hackathon (affichée en grand)
+  hackathon-1337-2.jpg
+  hackathon-1337-3.jpg
+
+Certificats (scans ou captures) :
+  cert-oracle.jpg
+  cert-epfl.jpg
+  cert-michigan.jpg
+
+Une image absente est simplement cachée : tu peux en mettre seulement 1 ou 2.
+Conseil : images de moins de 500 Ko (réduis-les avant), et demande l'accord des personnes visibles.

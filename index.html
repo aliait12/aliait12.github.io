@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Ait Ouiazzane — Data Engineering & IA</title>
+<meta name="description" content="Portfolio d'Ali Ait Ouiazzane, étudiant ingénieur Big Data & IA (EMSI) : Data Engineering, pipelines Spark, IA générative (RAG, agents, MCP). Recherche un stage PFE février 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f8fa; --surface: #ffffff; --surface-2: #eef1f5; --text: #10151f; --muted: #556072;
+    --line: #dde3ea; --accent: #0e7c86; --accent-2: #e8f4f5; --accent-ink: #075a61; --gold: #b7791f;
+    --shadow: 0 1px 2px rgba(16,21,31,.06), 0 8px 24px rgba(16,21,31,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1117; --surface: #141a23; --surface-2: #1b2330; --text: #e8edf3; --muted: #9aa6b6;
+      --line: #263041; --accent: #3cc7d1; --accent-2: #12313a; --accent-ink: #8be3e9; --gold: #e0a84a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1117; --surface: #141a23; --surface-2: #1b2330; --text: #e8edf3; --muted: #9aa6b6;
+    --line: #263041; --accent: #3cc7d1; --accent-2: #12313a; --accent-ink: #8be3e9; --gold: #e0a84a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.65; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.15; margin: 0; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  /* nav */
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+  .brand .logo { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--accent); display: grid; place-items: center; font-size: 13px; color: var(--accent); font-family: "Space Grotesk"; font-weight: 700; }
+  .links { display: flex; gap: 26px; }
+  .links a { text-decoration: none; color: var(--muted); font-size: 15px; }
+  .links a:hover { color: var(--text); }
+  .tools { display: flex; align-items: center; gap: 10px; }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button { border: 0; background: transparent; color: var(--muted); padding: 6px 12px; font: 600 13px Inter; cursor: pointer; }
+  .lang button.on { background: var(--text); color: var(--bg); }
+  .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; font-size: 16px; }
+  .menu-btn { display: none; }
+
+  /* hero */
+  .hero { padding: 88px 0 72px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--accent); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .eyebrow::before { content: ""; width: 28px; height: 1.5px; background: var(--accent); }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 64px); margin: 18px 0 20px; letter-spacing: -.02em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lead { color: var(--muted); font-size: 18px; max-width: 600px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn:hover { transform: translateY(-1px); }
+  .status { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #22a06b; box-shadow: 0 0 0 4px color-mix(in srgb, #22a06b 25%, transparent); }
+  .photo { position: relative; }
+  .photo img { width: 100%; aspect-ratio: 4 / 5; object-position: 50% 40%; object-fit: cover; border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface-2); }
+  .photo .tag { position: absolute; left: -18px; bottom: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow); font-size: 13px; }
+  .photo .tag b { display: block; font-family: "Space Grotesk"; font-size: 18px; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 72px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .stat b { font-family: "Space Grotesk"; font-size: 30px; display: block; }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  /* sections */
+  section.block { padding: 80px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(30px, 3.6vw, 42px); letter-spacing: -.01em; margin-top: 12px; }
+  .sec-head p { color: var(--muted); max-width: 520px; margin: 0; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .about p { margin: 0 0 16px; color: var(--muted); font-size: 17px; }
+  .pillars { display: grid; gap: 14px; }
+  .pillar { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .pillar h3 { font-size: 18px; margin-bottom: 6px; }
+  .pillar p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .skill h3 { font-size: 17px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .skill h3 i { font-style: normal; width: 32px; height: 32px; border-radius: 8px; background: var(--accent-2); color: var(--accent-ink); display: grid; place-items: center; font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; }
+  .project .meta { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+  .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); white-space: nowrap; }
+  .project h3 { font-size: 22px; margin: 14px 0 8px; }
+  .project > p { color: var(--muted); margin: 0 0 14px; }
+  .project ul { margin: 0 0 18px; padding-left: 18px; color: var(--text); font-size: 15px; }
+  .project li { margin: 5px 0; }
+  .kpis { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .kpi { background: var(--accent-2); color: var(--accent-ink); border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .project .chips { margin-top: auto; }
+  .project .more { margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+
+  .awards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .award { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .award-head { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
+  .award h3 { font-size: 20px; margin: 12px 0 6px; }
+  .award p { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  .gallery a:first-child { grid-column: span 3; }
+  .gallery a:first-child img { aspect-ratio: 16 / 9; }
+  .gallery img.top { object-position: 50% 20%; }
+  .gallery a:nth-child(2):last-child { grid-column: span 3; }
+  .gallery a:nth-child(2):last-child img { aspect-ratio: auto; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 14px; }
+  .shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  .cert { display: flex; gap: 14px; align-items: center; }
+  .cert .thumb img { width: 64px; height: 46px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); display: block; }
+  .verify { display: inline-block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: step; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .step::before { counter-increment: step; content: "0" counter(step); font-family: "JetBrains Mono"; color: var(--accent); font-size: 13px; }
+  .step h3 { font-size: 17px; margin: 8px 0 6px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .path { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .timeline { border-left: 2px solid var(--line); padding-left: 22px; }
+  .tl { position: relative; margin-bottom: 24px; }
+  .tl::before { content: ""; position: absolute; left: -29px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .tl small { color: var(--accent); font-weight: 600; }
+  .tl h3 { font-size: 17px; margin: 2px 0; }
+  .tl p { margin: 0; color: var(--muted); font-size: 15px; }
+  .list { display: grid; gap: 10px; }
+  .item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+  .item b { display: block; font-weight: 600; }
+  .item span { color: var(--muted); font-size: 14px; }
+  .sub-title { font-size: 15px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 14px; font-family: Inter; font-weight: 600; }
+
+  .contact { background: var(--text); color: var(--bg); border-radius: 24px; padding: 48px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+  .contact h2 { font-size: clamp(28px, 3.4vw, 40px); }
+  .contact p { opacity: .8; margin: 12px 0 0; }
+  .contact .links-c { display: grid; gap: 10px; }
+  .contact a.c { display: flex; justify-content: space-between; padding: 14px 18px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); text-decoration: none; font-weight: 500; }
+  .contact a.c:hover { background: color-mix(in srgb, var(--bg) 10%, transparent); }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .links { display: none; }
+    .links.open { display: flex; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 24px 16px; }
+    .links.open a { padding: 10px 0; }
+    .menu-btn { display: inline-block; }
+    .hero, .about, .path, .contact { grid-template-columns: 1fr; }
+    .hero { padding-top: 48px; gap: 36px; }
+    .photo { max-width: 320px; }
+    .photo .tag { left: 12px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .skills, .projects, .awards { grid-template-columns: 1fr; }
+    .process { grid-template-columns: 1fr 1fr; }
+    .contact { padding: 32px 24px; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+    .process { grid-template-columns: 1fr; }
+    .lang button { padding: 6px 9px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="logo">AO</span><span>Ali Ait Ouiazzane</span></a>
+    <nav class="links" id="links">
+      <a href="#about" data-i18n="nav.about">À propos</a>
+      <a href="#skills" data-i18n="nav.skills">Compétences</a>
+      <a href="#projects" data-i18n="nav.projects">Projets</a>
+      <a href="#awards" data-i18n="nav.awards">Distinctions</a>
+      <a href="#process" data-i18n="nav.process">Méthode</a>
+      <a href="#path" data-i18n="nav.path">Parcours</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <div class="lang"><button id="fr" class="on">FR</button><button id="en">EN</button></div>
+      <button class="icon-btn" id="theme" aria-label="Changer de thème">◐</button>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow mono" data-i18n="hero.eyebrow">Data Engineering · IA générative</div>
+      <h1 data-i18n-html="hero.title">Des données fiables,<br>une <em>IA vérifiable</em>.</h1>
+      <p class="lead" data-i18n="hero.lead">Étudiant ingénieur en 5ᵉ année Big Data & IA à l'EMSI Casablanca. Je construis des pipelines de données de bout en bout et des applications d'IA générative dont chaque réponse est sourcée et contrôlée.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects" data-i18n="hero.cta1">Voir mes projets →</a>
+        <a class="btn" href="CV-Ali-Ait-Ouiazzane.pdf" download data-i18n="hero.cta2">Télécharger mon CV</a>
+      </div>
+      <div class="status"><span class="dot"></span><span data-i18n="hero.status">Disponible pour un stage PFE · février – août 2027 · Casablanca</span></div>
+    </div>
+    <div class="photo">
+      <img src="images/hero-um6p.jpg" alt="Ali Ait Ouiazzane à l'UM6P">
+      <div class="tag"><b>🏆 1<sup>er</sup> prix</b><span data-i18n="hero.prize">EMSI Summer Internship Competition 2025</span></div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>25 M</b><span data-i18n="stats.1">vols traités dans un pipeline Spark</span></div>
+    <div class="stat"><b>89 %</b><span data-i18n="stats.2">de réussite sur 150 scénarios (MecaSense)</span></div>
+    <div class="stat"><b>20/20</b><span data-i18n="stats.3">en contrôle d'accès, aucune fuite</span></div>
+    <div class="stat"><b>10+</b><span data-i18n="stats.4">projets sur GitHub</span></div>
+  </div>
+
+  <section class="block" id="about">
+    <div class="sec-head">
+      <div><div class="eyebrow mono" data-i18n="about.eyebrow">À propos</div><h2 data-i18n="about.title">Ingénieur data, curieux d'IA</h2></div>
+    </div>
+    <div class="about">
+      <div>
+        <p data-i18n="about.p1">J'aime construire la « tuyauterie » des données : ingérer des sources hétérogènes, les nettoyer, les structurer en couches de qualité et les rendre exploitables pour l'analyse et le machine learning.</p>
+        <p data-i18n="about.p2">J'applique la même exigence à l'IA générative : un modèle peut se tromper, alors je mets la sécurité et la vérification dans le code — citations contrôlées, droits d'accès appliqués avant la recherche, validation humaine avant toute action.</p>
+        <p data-i18n="about.p3">Je cherche un stage PFE en Data Engineering ou Data & IA pour mettre ces compétences au service de projets réels.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><h3 data-i18n="about.k1t">Pipelines de bout en bout</h3><p data-i18n="about.k1">Ingestion, ETL Spark, architecture Medallion, Parquet, streaming, dashboards.</p></div>
+        <div class="pillar"><h3 data-i18n="about.k2t">IA générative fiable</h3><p data-i18n="about.k2">RAG multimodal, agents LangGraph, serveurs MCP, réponses sourcées et vérifiées.</p></div>
+        <div class="pillar"><h3 data-i18n="about.k3t">Mesurer, pas supposer</h3><p data-i18n="about.k3">Jeux d'évaluation, suivi MLflow, traces : chaque amélioration est mesurée.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="sec-head">
+      <div><div class="eyebrow mono" data-i18n="skills.eyebrow">Compétences</div><h2 data-i18n="skills.title">Ma boîte à outils</h2></div>
+    </div>
+    <div class="skills">
+      <div class="skill"><h3><i>⛁</i><span>Data Engineering</span></h3><div class="chips"><span class="chip">Apache Spark</span><span class="chip">HDFS</span><span class="chip">Spark Streaming</span><span class="chip">ETL / ELT</span><span class="chip">Talend</span><span class="chip">Medallion</span><span class="chip">Parquet</span><span class="chip">Hive</span></div></div>
+      <div class="skill"><h3><i>✦</i><span data-i18n="skills.ai">IA & Machine Learning</span></h3><div class="chips"><span class="chip">Spark MLlib</span><span class="chip">PyTorch</span><span class="chip">Hugging Face</span><span class="chip">NLP</span><span class="chip">OpenCV</span><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">MCP</span><span class="chip">Ollama</span></div></div>
+      <div class="skill"><h3><i>▤</i><span data-i18n="skills.db">Bases de données</span></h3><div class="chips"><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">PL/SQL</span><span class="chip">MongoDB</span><span class="chip">Qdrant</span></div></div>
+      <div class="skill"><h3><i>⚙</i><span data-i18n="skills.infra">Infrastructure & outils</span></h3><div class="chips"><span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">Git / GitHub</span><span class="chip">MLflow</span><span class="chip">Microsoft Azure</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span></div></div>
+      <div class="skill"><h3><i>◔</i><span data-i18n="skills.bi">BI & visualisation</span></h3><div class="chips"><span class="chip">Power BI</span><span class="chip">SAP Analytics Cloud</span></div></div>
+      <div class="skill"><h3><i>{ }</i><span data-i18n="skills.lang">Langages</span></h3><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span><span class="chip">C++</span></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="sec-head">
+      <div><div class="eyebrow mono" data-i18n="projects.eyebrow">Projets</div><h2 data-i18n="projects.title">Ce que j'ai construit</h2></div>
+      <p data-i18n="projects.sub">Quatre projets choisis parmi plus de dix sur GitHub, de la donnée brute à l'IA en production.</p>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <div class="meta"><span data-i18n="p1.ctx">PFA EMSI · 2026 · en binôme</span><span class="badge">Big Data</span></div>
+        <h3 data-i18n="p1.t">Prédiction des retards de vols</h3>
+        <p data-i18n="p1.d">Pipeline Big Data de bout en bout : de 25 millions de vols bruts à un dashboard de prédiction.</p>
+        <div class="shots"><a href="images/vols-1.jpg" target="_blank"><img src="images/vols-1.jpg" alt="Page de titre du projet de prédiction des retards de vols" loading="lazy"></a><a href="images/vols-2.jpg" target="_blank"><img src="images/vols-2.jpg" alt="Dashboard Power BI des retards de vols" loading="lazy"></a></div>
+        <ul>
+          <li data-i18n="p1.b1">Ingestion des vols (2018-2021) et de la météo (Iowa Mesonet), stockage Hadoop HDFS</li>
+          <li data-i18n="p1.b2">ETL Spark en architecture Medallion (Bronze → Silver → Gold), CSV → Parquet</li>
+          <li data-i18n="p1.b3">Spark MLlib (Random Forest, régression logistique), simulation temps réel avec Structured Streaming</li>
+          <li data-i18n="p1.b4">Dashboard Power BI : taux de retard, compagnies, facteurs météo</li>
+        </ul>
+        <div class="kpis"><span class="kpi" data-i18n="p1.k1">25 M de vols</span><span class="kpi" data-i18n="p1.k2">précision 0,82</span></div>
+        <div class="chips"><span class="chip">PySpark</span><span class="chip">HDFS</span><span class="chip">Hive</span><span class="chip">MLlib</span><span class="chip">Power BI</span><span class="chip">Docker</span></div>
+        <a class="more" href="https://github.com/aliait12" target="_blank" rel="noopener" data-i18n="more">Voir sur GitHub →</a>
+      </article>
+
+      <article class="project">
+        <div class="meta"><span data-i18n="p2.ctx">Projet intégrateur EMSI · 2026</span><span class="badge" data-i18n="p2.badge">IA générative</span></div>
+        <h3>MecaSense</h3>
+        <p data-i18n="p2.d">Assistant IA multimodal et agentique pour la maintenance : il répond en citant la page et la figure des manuels.</p>
+        <ul>
+          <li data-i18n="p2.b1">RAG multimodal sur 38 manuels PDF : BGE-M3, CLIP, Qdrant, reranker, Qwen3-VL en local</li>
+          <li data-i18n="p2.b2">Agent LangGraph + serveur MCP : ticket créé uniquement après approbation humaine</li>
+          <li data-i18n="p2.b3">Citations vérifiées par le code, contrôle d'accès avant la recherche, résistance aux injections</li>
+          <li data-i18n="p2.b4">Variante multi-agents (Qdrant, SQL, source externe) et commande vocale (Whisper)</li>
+        </ul>
+        <div class="kpis"><span class="kpi" data-i18n="p2.k1">89 % sur 150 scénarios</span><span class="kpi" data-i18n="p2.k2">20/20 contrôle d'accès</span></div>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">MCP</span><span class="chip">Qdrant</span><span class="chip">Ollama</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">MLflow</span></div>
+        <a class="more" href="https://github.com/aliait12" target="_blank" rel="noopener" data-i18n="more">Voir sur GitHub →</a>
+      </article>
+
+      <article class="project">
+        <div class="meta"><span data-i18n="p3.ctx">HackAI · 2026 · équipe ESL</span><span class="badge" data-i18n="p3.badge">6ᵉ place</span></div>
+        <h3>Haraka.ai</h3>
+        <p data-i18n="p3.d">Télé-réhabilitation Edge-AI pour les unités médicales mobiles du Maroc rural.</p>
+        <ul>
+          <li data-i18n="p3.b1">Analyse de posture sur l'appareil (MediaPipe Pose) : aucune vidéo enregistrée, conformité CNDP 09-08</li>
+          <li data-i18n="p3.b2">Calibration personnalisée et douleur à double signal (échelle visuelle + voix transcrite par Whisper)</li>
+          <li data-i18n="p3.b3">Rapports cliniques par LLM avec Grounded Generation et signalement des phrases non justifiées (Amber Flags)</li>
+        </ul>
+        <div class="kpis"><span class="kpi">Zero-Recording</span><span class="kpi" data-i18n="p3.k2">~5 Ko par séance</span></div>
+        <div class="chips"><span class="chip">React</span><span class="chip">MediaPipe</span><span class="chip">FastAPI</span><span class="chip">Pydantic</span><span class="chip">OpenCV</span><span class="chip">LLM</span></div>
+        <a class="more" href="https://github.com/aliait12" target="_blank" rel="noopener" data-i18n="more">Voir sur GitHub →</a>
+      </article>
+
+      <article class="project">
+        <div class="meta"><span data-i18n="p4.ctx">Stargate / UM6P · été 2025</span><span class="badge" data-i18n="p4.badge">1er prix</span></div>
+        <h3 data-i18n="p4.t">Évaluation IA de candidats</h3>
+        <p data-i18n="p4.d">Plateforme d'évaluation automatisée de candidats, primée à l'EMSI Summer Internship Competition 2025.</p>
+        <ul>
+          <li data-i18n="p4.b1">Backend Django REST API</li>
+          <li data-i18n="p4.b2">Pipeline NLP : transcription de la parole, analyse du sentiment, extraction de mots-clés</li>
+        </ul>
+        <div class="kpis"><span class="kpi" data-i18n="p4.k1">1er prix</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">NLP</span><span class="chip">Speech-to-Text</span></div>
+        <a class="more" href="https://github.com/aliait12" target="_blank" rel="noopener" data-i18n="more">Voir sur GitHub →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="awards">
+    <div class="sec-head">
+      <div><div class="eyebrow mono" data-i18n="awards.eyebrow">Distinctions</div><h2 data-i18n="awards.title">Prix et compétitions</h2></div>
+      <p data-i18n="awards.sub">Des projets construits en équipe, sous pression, et récompensés.</p>
+    </div>
+    <div class="awards">
+      <div class="award">
+        <div class="award-head"><span class="badge" data-i18n="a1.badge">1er prix</span><small>UM6P · 2025</small></div>
+        <h3>EMSI Summer Internship Competition 2025</h3>
+        <p data-i18n="a1.d">Plateforme IA d'évaluation de candidats (Stargate, au sein de l'UM6P Benguerir).</p>
+        <div class="gallery">
+          <a href="images/emsi-summer-1.jpg" target="_blank"><img src="images/emsi-summer-1.jpg" alt="Page de titre de la soutenance, EMSI Summer Internship Competition 2025" loading="lazy"></a>
+          <a href="images/emsi-summer-2.jpg" target="_blank"><img style="object-position: 50% 78%" src="images/emsi-summer-2.jpg" alt="Trophée ESC'25 à mon nom" loading="lazy"></a>
+          <a href="images/emsi-summer-3.jpg" target="_blank"><img class="top" src="images/emsi-summer-3.jpg" alt="À l'UM6P Benguerir" loading="lazy"></a>
+        </div>
+      </div>
+      <div class="award">
+        <div class="award-head"><span class="badge" data-i18n="a2.badge">6ᵉ place</span><small>HackAI · 2026</small></div>
+        <h3 data-i18n="a2.t">Hackathon 1337 Coding School & UM5P</h3>
+        <p data-i18n="a2.d">Haraka.ai : télé-réhabilitation Edge-AI pour le Maroc rural, avec l'équipe ESL (EMSI Student Lab).</p>
+        <div class="gallery">
+          <a href="images/hackathon-1337-1.jpg" target="_blank"><img src="images/hackathon-1337-1.jpg" alt="Présentation de Haraka.ai devant le jury, HackAI 1337" loading="lazy"></a>
+          <a href="images/hackathon-1337-2.jpg" target="_blank"><img src="images/hackathon-1337-2.jpg" alt="Certificat de participation HackAI 1337 AI" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <div class="sec-head">
+      <div><div class="eyebrow mono" data-i18n="process.eyebrow">Méthode</div><h2 data-i18n="process.title">Comment je travaille</h2></div>
+      <p data-i18n="process.sub">La même démarche, que ce soit pour un pipeline de données ou une application d'IA.</p>
+    </div>
+    <div class="process">
+      <div class="step"><h3 data-i18n="s1.t">Comprendre</h3><p data-i18n="s1.d">Le besoin métier, les sources et les contraintes (volume, confidentialité).</p></div>
+      <div class="step"><h3 data-i18n="s2.t">Ingérer</h3><p data-i18n="s2.d">Collecter et garder les données brutes, avec leur traçabilité.</p></div>
+      <div class="step"><h3 data-i18n="s3.t">Fiabiliser</h3><p data-i18n="s3.d">Nettoyer, structurer en couches, contrôler la qualité à chaque étape.</p></div>
+      <div class="step"><h3 data-i18n="s4.t">Mesurer</h3><p data-i18n="s4.d">Évaluer sur des cas jamais vus, comparer, garder ce qui marche.</p></div>
+      <div class="step"><h3 data-i18n="s5.t">Livrer</h3><p data-i18n="s5.d">Conteneuriser avec Docker, documenter, rendre reproductible.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="path">
+    <div class="sec-head">
+      <div><div class="eyebrow mono" data-i18n="path.eyebrow">Parcours</div><h2 data-i18n="path.title">Formation & certifications</h2></div>
+    </div>
+    <div class="path">
+      <div class="timeline">
+        <div class="tl"><small>2024 – 2027</small><h3 data-i18n="e1.t">Cycle Ingénieur — Big Data & IA (5ᵉ année)</h3><p>EMSI Casablanca</p></div>
+        <div class="tl"><small>2022 – 2024</small><h3 data-i18n="e2.t">BTS Développement des Systèmes d'Information</h3><p>Lycée El Kindi</p></div>
+        <div class="tl"><small>2021 – 2022</small><h3 data-i18n="e3.t">Baccalauréat Sciences Techniques Électriques</h3><p>Lycée Jaber Bno Hayane</p></div>
+      </div>
+      <div>
+        <h3 class="sub-title" data-i18n="path.certs">Certifications</h3>
+        <div class="list">
+          <div class="item cert"><a class="thumb" href="images/cert-oracle.jpg" target="_blank"><img src="images/cert-oracle.jpg" alt="Certificat Oracle" loading="lazy"></a>
+            <div><b>Oracle Fusion AI Agent Studio</b><span>Certified Foundations Associate (Rel 1)</span>
+            <a class="verify" href="#" target="_blank" rel="noopener" data-i18n="verify">Vérifier ↗</a></div></div>
+          <div class="item cert"><a class="thumb" href="images/cert-epfl.jpg" target="_blank"><img src="images/cert-epfl.jpg" alt="Certificat EPFL Coursera" loading="lazy"></a>
+            <div><b>EPFL · Coursera</b><span data-i18n="c2">Programmation orientée objet C++</span>
+            <a class="verify" href="#" target="_blank" rel="noopener" data-i18n="verify">Vérifier ↗</a></div></div>
+          <div class="item cert"><a class="thumb" href="images/cert-michigan.jpg" target="_blank"><img src="images/cert-michigan.jpg" alt="Certificat University of Michigan Coursera" loading="lazy"></a>
+            <div><b>University of Michigan · Coursera</b><span>Python Web Data</span>
+            <a class="verify" href="#" target="_blank" rel="noopener" data-i18n="verify">Vérifier ↗</a></div></div>
+        </div>
+        <h3 class="sub-title" style="margin-top:26px" data-i18n="path.learning">En cours d'apprentissage</h3>
+        <div class="list">
+          <div class="item"><b>Data Maroc Bootcamp — Data Engineering & IA</b><span data-i18n="l1">Décembre 2026 · orienté Google Cloud : BigQuery, Airflow, dbt, Spark sur Databricks, Terraform, Google ADK, projets capstone</span></div>
+          <div class="item"><b data-i18n="l2t">Anglais — niveau B2</b><span data-i18n="l2">Formation en cours pour passer du niveau intermédiaire (B1) au niveau B2</span></div>
+        </div>
+        <h3 class="sub-title" style="margin-top:26px" data-i18n="path.lang">Langues</h3>
+        <div class="list"><div class="item"><span data-i18n="langs">Arabe : courant · Français : courant · Anglais : intermédiaire (B1–B2), B2 en cours</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="contact">
+      <div>
+        <h2 data-i18n="contact.title">Un sujet de PFE en data ou en IA ?</h2>
+        <p data-i18n="contact.sub">Je suis disponible de février à août 2027. Écrivez-moi, je réponds rapidement.</p>
+      </div>
+      <div class="links-c">
+        <a class="c" href="mailto:aitouiazzaneali49@gmail.com"><span>aitouiazzaneali49@gmail.com</span><span>✉</span></a>
+        <a class="c" href="https://www.linkedin.com/in/AIT-OUIAZZANE-Ali" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+        <a class="c" href="https://github.com/aliait12" target="_blank" rel="noopener"><span>GitHub · aliait12</span><span>↗</span></a>
+        <a class="c" href="CV-Ali-Ait-Ouiazzane.pdf" download><span data-i18n="contact.cv">Télécharger mon CV (PDF)</span><span>↓</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>© 2026 Ali Ait Ouiazzane · Casablanca</span>
+  <span data-i18n="footer">Data Engineering · IA générative</span>
+</footer>
+
+<script>
+const EN = {
+  "nav.about":"About","nav.skills":"Skills","nav.projects":"Projects","nav.process":"Approach","nav.path":"Background","nav.contact":"Contact",
+  "hero.eyebrow":"Data Engineering · Generative AI",
+  "hero.title":"Reliable data,<br><em>verifiable AI</em>.",
+  "hero.lead":"Final-year Big Data & AI engineering student at EMSI Casablanca. I build end-to-end data pipelines and generative AI applications where every answer is sourced and checked.",
+  "hero.cta1":"See my projects →","hero.cta2":"Download my CV",
+  "hero.status":"Available for a final-year internship · February – August 2027 · Casablanca",
+  "hero.prize":"EMSI Summer Internship Competition 2025",
+  "stats.1":"flights processed in a Spark pipeline","stats.2":"success on 150 scenarios (MecaSense)","stats.3":"on access control, no leak","stats.4":"projects on GitHub",
+  "about.eyebrow":"About","about.title":"Data engineer, curious about AI",
+  "about.p1":"I enjoy building the data plumbing: ingesting heterogeneous sources, cleaning them, structuring them into quality layers and making them ready for analytics and machine learning.",
+  "about.p2":"I apply the same rigor to generative AI: a model can be wrong, so I put safety and verification in the code — checked citations, access rights enforced before retrieval, human approval before any action.",
+  "about.p3":"I am looking for a Data Engineering or Data & AI internship to apply these skills to real projects.",
+  "about.k1t":"End-to-end pipelines","about.k1":"Ingestion, Spark ETL, Medallion architecture, Parquet, streaming, dashboards.",
+  "about.k2t":"Reliable generative AI","about.k2":"Multimodal RAG, LangGraph agents, MCP servers, sourced and verified answers.",
+  "about.k3t":"Measure, don't guess","about.k3":"Evaluation sets, MLflow tracking, traces: every improvement is measured.",
+  "skills.eyebrow":"Skills","skills.title":"My toolbox","skills.ai":"AI & Machine Learning","skills.db":"Databases","skills.infra":"Infrastructure & tools","skills.bi":"BI & visualization","skills.lang":"Languages",
+  "projects.eyebrow":"Projects","projects.title":"What I've built","projects.sub":"Four projects selected from more than ten on GitHub, from raw data to AI in production.",
+  "p1.ctx":"EMSI project · 2026 · team of two","p1.t":"Flight delay prediction","p1.d":"End-to-end Big Data pipeline: from 25 million raw flights to a prediction dashboard.",
+  "p1.b1":"Ingestion of flights (2018-2021) and weather data (Iowa Mesonet), Hadoop HDFS storage","p1.b2":"Spark ETL with a Medallion architecture (Bronze → Silver → Gold), CSV → Parquet",
+  "p1.b3":"Spark MLlib (Random Forest, logistic regression), real-time simulation with Structured Streaming","p1.b4":"Power BI dashboard: delay rate, airlines, weather factors",
+  "p1.k1":"25 M flights","p1.k2":"0.82 accuracy",
+  "p2.ctx":"EMSI capstone project · 2026","p2.badge":"Generative AI","p2.d":"Multimodal, agentic AI assistant for maintenance: it answers by citing the page and figure of the manuals.",
+  "p2.b1":"Multimodal RAG over 38 PDF manuals: BGE-M3, CLIP, Qdrant, reranker, local Qwen3-VL","p2.b2":"LangGraph agent + MCP server: tickets are created only after human approval",
+  "p2.b3":"Citations checked by code, access control before retrieval, prompt-injection resistance","p2.b4":"Multi-agent variant (Qdrant, SQL, external source) and voice input (Whisper)",
+  "p2.k1":"89% on 150 scenarios","p2.k2":"20/20 access control",
+  "p3.ctx":"HackAI · 2026 · ESL team","p3.badge":"6th place","p3.d":"Edge-AI tele-rehabilitation for mobile medical units in rural Morocco.",
+  "p3.b1":"On-device pose analysis (MediaPipe Pose): no video recorded, compliant with Moroccan data law 09-08","p3.b2":"Patient-relative calibration and dual-signal pain input (visual scale + voice transcribed by Whisper)",
+  "p3.b3":"LLM clinical reports with Grounded Generation and flagging of unsupported sentences (Amber Flags)","p3.k2":"~5 KB per session",
+  "p4.ctx":"Stargate / UM6P · summer 2025","p4.badge":"1st prize","p4.t":"AI candidate assessment","p4.d":"Automated candidate assessment platform, awarded at the EMSI Summer Internship Competition 2025.",
+  "p4.b1":"Django REST API backend","p4.b2":"NLP pipeline: speech-to-text, sentiment analysis, keyword extraction","p4.k1":"1st prize",
+  "more":"View on GitHub →",
+  "process.eyebrow":"Approach","process.title":"How I work","process.sub":"The same approach, whether for a data pipeline or an AI application.",
+  "s1.t":"Understand","s1.d":"The business need, the sources and the constraints (volume, privacy).","s2.t":"Ingest","s2.d":"Collect and keep raw data, with full traceability.",
+  "s3.t":"Make reliable","s3.d":"Clean, structure into layers, check quality at every step.","s4.t":"Measure","s4.d":"Evaluate on unseen cases, compare, keep what works.",
+  "s5.t":"Deliver","s5.d":"Containerize with Docker, document, make it reproducible.",
+  "path.eyebrow":"Background","path.title":"Education & certifications","e1.t":"Engineering degree — Big Data & AI (5th year)","e2.t":"BTS in Information Systems Development","e3.t":"Baccalaureate in Electrical Engineering Sciences",
+  "path.certs":"Certifications","c2":"Object-oriented programming in C++","path.lang":"Languages","langs":"Arabic: fluent · French: fluent · English: intermediate (B1–B2)",
+  "contact.title":"A data or AI internship topic?","contact.sub":"I am available from February to August 2027. Write to me, I reply quickly.","contact.cv":"Download my CV (PDF)",
+  "footer":"Data Engineering · Generative AI",
+  "nav.awards":"Awards","awards.eyebrow":"Awards","awards.title":"Prizes & competitions","awards.sub":"Projects built as a team, under pressure, and rewarded.",
+  "a1.badge":"1st prize","a1.d":"AI candidate assessment platform (Stargate, at UM6P Benguerir).",
+  "a2.badge":"6th place","a2.t":"1337 Coding School & UM5P Hackathon","a2.d":"Haraka.ai: Edge-AI tele-rehabilitation for rural Morocco, with the ESL team (EMSI Student Lab).",
+  "verify":"Verify ↗","path.learning":"Currently learning",
+  "l1":"December 2026 · Google Cloud oriented: BigQuery, Airflow, dbt, Spark on Databricks, Terraform, Google ADK, capstone projects",
+  "l2t":"English — B2 level","l2":"Ongoing course to move from intermediate (B1) to B2"
+};
+const FR = {};
+document.querySelectorAll("[data-i18n]").forEach(el => FR[el.dataset.i18n] = el.textContent);
+document.querySelectorAll("[data-i18n-html]").forEach(el => FR[el.dataset.i18nHtml] = el.innerHTML);
+
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+function setLang(lang) {
+  const dict = lang === "en" ? EN : FR;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = dict[el.dataset.i18n]; if (v) el.textContent = v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { const v = dict[el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
+  document.documentElement.lang = lang;
+  document.getElementById("fr").classList.toggle("on", lang === "fr");
+  document.getElementById("en").classList.toggle("on", lang === "en");
+  store("lang", lang);
+}
+document.getElementById("fr").onclick = () => setLang("fr");
+document.getElementById("en").onclick = () => setLang("en");
+
+const root = document.documentElement;
+const saved = read("theme");
+root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+document.getElementById("theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  store("theme", root.dataset.theme);
+};
+document.getElementById("menu").onclick = () => document.getElementById("links").classList.toggle("open");
+document.querySelectorAll("#links a").forEach(a => a.onclick = () => document.getElementById("links").classList.remove("open"));
+if (read("lang") === "en") setLang("en");
+
+// Photos et certificats : une image absente est masquée (on peut les ajouter au fur et à mesure)
+document.querySelectorAll(".gallery img, .cert img, .shots img").forEach(img => {
+  const hide = () => { img.closest("a").remove(); };
+  if (img.complete && img.naturalWidth === 0) hide(); else img.addEventListener("error", hide);
+});
+// Liens « Vérifier » sans adresse : masqués
+document.querySelectorAll('a.verify[href="#"]').forEach(a => a.remove());
+</script>
+</body>
+</html>
