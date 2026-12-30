@@ -119,6 +119,11 @@
   .gallery a:nth-child(2):last-child img { aspect-ratio: auto; }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 14px; }
   .shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  .project.wide { grid-column: 1 / -1; }
+  .project.wide .shots { grid-template-columns: repeat(3, 1fr); }
+  .project.wide .shots img { aspect-ratio: 1600 / 765; object-position: 50% 0; }
+  .badge.wip { background: var(--accent-2); color: var(--accent-ink); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
   .cert { display: flex; gap: 14px; align-items: center; }
   .cert .thumb img { width: 64px; height: 46px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); display: block; }
   .verify { display: inline-block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
@@ -161,6 +166,7 @@
     .stats { grid-template-columns: repeat(2, 1fr); }
     .skills, .projects, .awards { grid-template-columns: 1fr; }
     .process { grid-template-columns: 1fr 1fr; }
+    .project.wide .shots { grid-template-columns: 1fr; }
     .contact { padding: 32px 24px; }
   }
   @media (max-width: 480px) {
@@ -251,7 +257,7 @@
   <section class="block" id="projects">
     <div class="sec-head">
       <div><div class="eyebrow mono" data-i18n="projects.eyebrow">Projets</div><h2 data-i18n="projects.title">Ce que j'ai construit</h2></div>
-      <p data-i18n="projects.sub">Quatre projets choisis parmi plus de dix sur GitHub, de la donnée brute à l'IA en production.</p>
+      <p data-i18n="projects.sub">Cinq projets choisis parmi plus de dix sur GitHub, de la donnée brute à l'IA en production.</p>
     </div>
     <div class="projects">
       <article class="project">
@@ -283,6 +289,23 @@
         <div class="kpis"><span class="kpi" data-i18n="p2.k1">89 % sur 150 scénarios</span><span class="kpi" data-i18n="p2.k2">20/20 contrôle d'accès</span></div>
         <div class="chips"><span class="chip">LangGraph</span><span class="chip">MCP</span><span class="chip">Qdrant</span><span class="chip">Ollama</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">MLflow</span></div>
         <a class="more" href="https://github.com/aliait12" target="_blank" rel="noopener" data-i18n="more">Voir sur GitHub →</a>
+      </article>
+
+      <article class="project wide">
+        <div class="meta"><span data-i18n="p5.ctx">Projet académique · 2026 · équipe de 3</span><span class="badges"><span class="badge">Big Data</span><span class="badge wip" data-i18n="p5.badge">En cours</span></span></div>
+        <h3 data-i18n="p5.t">Consommation électrique au Maroc (MORED)</h3>
+        <p data-i18n="p5.d">Plateforme Big Data de bout en bout sur des mesures électriques réelles de logements marocains (MORED v2.0) : ingestion, qualité, prévision et dashboard.</p>
+        <div class="shots"><a href="images/mored-1.jpg" target="_blank"><img src="images/mored-1.jpg" alt="Dashboard Superset MORED : erreurs du modèle et gain sur la prévision naïve pour deux logements" loading="lazy"></a><a href="images/mored-2.jpg" target="_blank"><img src="images/mored-2.jpg" alt="Dashboard Superset MORED : puissance moyenne par jour, énergie et temps allumé par appareil" loading="lazy"></a><a href="images/mored-3.jpg" target="_blank"><img src="images/mored-3.jpg" alt="Dashboard Superset MORED : profil sur la journée, prévision et mesure par logement" loading="lazy"></a></div>
+        <ul>
+          <li data-i18n="p5.b1">Pipeline Kafka Connect → Kafka → Spark → Delta Lake en architecture Medallion (Bronze → Silver → Gold)</li>
+          <li data-i18n="p5.b2">Contrôles Great Expectations : les mesures invalides sont mises en quarantaine avec leur motif</li>
+          <li data-i18n="p5.b3">Prévision à 1 h avec Spark MLlib : MAE de 29,5 W contre 40,7 W pour la meilleure référence simple (logement 1, 79 h de test)</li>
+          <li data-i18n="p5.b4">CDC avec Debezium, orchestration Airflow, suivi MLflow, dashboard Apache Superset</li>
+          <li data-i18n="p5.b5">Dernière étape en cours : le dashboard Power BI</li>
+        </ul>
+        <div class="kpis"><span class="kpi" data-i18n="p5.k1">7,4 M de mesures</span><span class="kpi" data-i18n="p5.k2">2 logements</span><span class="kpi" data-i18n="p5.k3">MAE 29,5 W à 1 h</span></div>
+        <div class="chips"><span class="chip">Kafka</span><span class="chip">Spark</span><span class="chip">Delta Lake</span><span class="chip">Great Expectations</span><span class="chip">MLlib</span><span class="chip">Debezium</span><span class="chip">Airflow</span><span class="chip">MLflow</span><span class="chip">Superset</span><span class="chip">Docker</span></div>
+        <a class="more" href="https://github.com/aliait12/mored-bigdata-electricite-maroc" target="_blank" rel="noopener" data-i18n="more">Voir sur GitHub →</a>
       </article>
 
       <article class="project">
@@ -428,7 +451,7 @@ const EN = {
   "about.k2t":"Reliable generative AI","about.k2":"Multimodal RAG, LangGraph agents, MCP servers, sourced and verified answers.",
   "about.k3t":"Measure, don't guess","about.k3":"Evaluation sets, MLflow tracking, traces: every improvement is measured.",
   "skills.eyebrow":"Skills","skills.title":"My toolbox","skills.ai":"AI & Machine Learning","skills.db":"Databases","skills.infra":"Infrastructure & tools","skills.bi":"BI & visualization","skills.lang":"Languages",
-  "projects.eyebrow":"Projects","projects.title":"What I've built","projects.sub":"Four projects selected from more than ten on GitHub, from raw data to AI in production.",
+  "projects.eyebrow":"Projects","projects.title":"What I've built","projects.sub":"Five projects selected from more than ten on GitHub, from raw data to AI in production.",
   "p1.ctx":"EMSI project · 2026 · team of two","p1.t":"Flight delay prediction","p1.d":"End-to-end Big Data pipeline: from 25 million raw flights to a prediction dashboard.",
   "p1.b1":"Ingestion of flights (2018-2021) and weather data (Iowa Mesonet), Hadoop HDFS storage","p1.b2":"Spark ETL with a Medallion architecture (Bronze → Silver → Gold), CSV → Parquet",
   "p1.b3":"Spark MLlib (Random Forest, logistic regression), real-time simulation with Structured Streaming","p1.b4":"Power BI dashboard: delay rate, airlines, weather factors",
@@ -442,6 +465,14 @@ const EN = {
   "p3.b3":"LLM clinical reports with Grounded Generation and flagging of unsupported sentences (Amber Flags)","p3.k2":"~5 KB per session",
   "p4.ctx":"Stargate / UM6P · summer 2025","p4.badge":"1st prize","p4.t":"AI candidate assessment","p4.d":"Automated candidate assessment platform, awarded at the EMSI Summer Internship Competition 2025.",
   "p4.b1":"Django REST API backend","p4.b2":"NLP pipeline: speech-to-text, sentiment analysis, keyword extraction","p4.k1":"1st prize",
+  "p5.ctx":"Academic project · 2026 · team of three","p5.badge":"In progress","p5.t":"Electricity consumption in Morocco (MORED)",
+  "p5.d":"End-to-end Big Data platform on real electricity measurements from Moroccan homes (MORED v2.0): ingestion, data quality, forecasting and dashboard.",
+  "p5.b1":"Kafka Connect → Kafka → Spark → Delta Lake pipeline with a Medallion architecture (Bronze → Silver → Gold)",
+  "p5.b2":"Great Expectations checks: invalid measurements are quarantined with the reason",
+  "p5.b3":"1-hour forecast with Spark MLlib: MAE of 29.5 W versus 40.7 W for the best simple baseline (home 1, 79 test hours)",
+  "p5.b4":"CDC with Debezium, Airflow orchestration, MLflow tracking, Apache Superset dashboard",
+  "p5.b5":"Last step in progress: the Power BI dashboard",
+  "p5.k1":"7.4 M measurements","p5.k2":"2 homes","p5.k3":"MAE 29.5 W at 1 h",
   "more":"View on GitHub →",
   "process.eyebrow":"Approach","process.title":"How I work","process.sub":"The same approach, whether for a data pipeline or an AI application.",
   "s1.t":"Understand","s1.d":"The business need, the sources and the constraints (volume, privacy).","s2.t":"Ingest","s2.d":"Collect and keep raw data, with full traceability.",
